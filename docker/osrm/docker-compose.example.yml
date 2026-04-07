@@ -1,0 +1,17 @@
+# Exemplo: OSRM backend apontando para dados já extraídos (.osrm).
+# 1) Gere os ficheiros com osrm-extract / osrm-partition / osrm-customize (veja wiki OSRM).
+# 2) Coloque *.osrm na pasta ./data junto a este ficheiro.
+# 3) docker compose -f docker-compose.example.yml up -d
+# 4) No mapa: OSRM_BASE=http://localhost:5001
+
+services:
+  osrm-routed:
+    image: osrm/osrm-backend:latest
+    container_name: osrm_routed
+    ports:
+      - "5001:5000"
+    volumes:
+      - ./data:/data:ro
+    # Ajuste o nome do ficheiro ao seu extract (ex.: brazil-latest.osrm)
+    command: osrm-routed --algorithm mld /data/region.osrm
+    restart: unless-stopped

@@ -1,0 +1,26 @@
+{
+  "description": "Ruas internas IGARÁ marcadas como Ruim (Azaleias, Camélias, Luís Maurício e transversais)",
+  "zones": [
+    {
+      "name": "Rua das Azaleias + laterais",
+      "lat_min": -29.9005,
+      "lat_max": -29.8975,
+      "lon_min": -51.1600,
+      "lon_max": -51.1558
+    },
+    {
+      "name": "Rua das Camélias",
+      "lat_min": -29.8992,
+      "lat_max": -29.8980,
+      "lon_min": -51.1598,
+      "lon_max": -51.1545
+    },
+    {
+      "name": "Rua Luís Maurício Scolari",
+      "lat_min": -29.9003,
+      "lat_max": -29.8993,
+      "lon_min": -51.1598,
+      "lon_max": -51.1545
+    }
+  ]
+}

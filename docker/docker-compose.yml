@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tablet_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: Creare4455
+      POSTGRES_DB: tablet_data
+    # 5433 no IP do sandbox (tráfego direto, sem depender do seu PC). API usa rede interna postgres:5432.
+    ports:
+      - "0.0.0.0:5433:5432"
+    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: ./api
+    container_name: tablet_api
+    ports:
+      - "127.0.0.1:8001:8000"
+    environment:
+      DATABASE_URL: postgresql://admin:Creare4455@postgres:5432/tablet_data
+      # IP público do sandbox ou domínio — app envia para ${PUBLIC_BASE_URL}/api/data (ver .env)
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./api/app:/app/app
+    restart: unless-stopped
+
+  adminer:
+    image: adminer:latest
+    container_name: tablet_adminer
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+      ADMINER_DEFAULT_DB: tablet_data
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Chaves e segredos
+*.pem
+*.key
+.env
+.env.*
+
+# Dados locais grandes / sensíveis (ajuste se quiser versionar)
+# *.db
+
+# SO
+.DS_Store
+Thumbs.db
